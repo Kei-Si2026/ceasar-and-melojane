@@ -361,6 +361,9 @@ footer{color:var(--wine);padding:3.2rem 1rem 4.5rem}
 }
 @media(prefers-reduced-motion:reduce){.hero .foil,#page .title h2,footer .script,footer .label{animation:none!important}}
 
+
+/* Remove the program timeline connector on every screen size. */
+#program .timeline::before, #program .timeline::after { content: none !important; display: none !important; background: none !important; border: 0 !important; }
 </style>
 </head>
 <body class="locked">
@@ -393,12 +396,6 @@ footer{color:var(--wine);padding:3.2rem 1rem 4.5rem}
     <div class="orn"><span>❦</span></div>
     <p class="date foil">SATURDAY · DECEMBER 26 · 2026</p>
     <p>Church of God – P5, Viga, Angadanan, Isabela</p>
-    <div class="countdown">
-      <div><b class="foil" id="d">0</b><small>Days</small></div>
-      <div><b class="foil" id="h">0</b><small>Hours</small></div>
-      <div><b class="foil" id="m">0</b><small>Mins</small></div>
-      <div><b class="foil" id="s">0</b><small>Secs</small></div>
-    </div>
   </div>
   <div class="scroll-hint">⌄</div>
 </header>
@@ -547,9 +544,6 @@ footer{color:var(--wine);padding:3.2rem 1rem 4.5rem}
 </main>
 
 <script>
-// ============ EDIT WEDDING DATE & TIME HERE ============
-const WEDDING = new Date("2026-12-26T10:00:00+08:00");
-
 const rnd = (a,b)=>a+Math.random()*(b-a);
 const mobile = innerWidth < 600;
 
@@ -587,14 +581,6 @@ function openInvite(){
 intro.addEventListener('click',openInvite,{once:true});
 env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();intro.click()}});
 mbtn.onclick=()=>{if(audio.paused){audio.play().then(()=>mbtn.classList.add('playing')).catch(()=>{})}else{audio.pause();mbtn.classList.remove('playing')}};
-
-// Countdown
-function tick(){
-  let t=Math.max(0,WEDDING-new Date());
-  const v=[864e5,36e5,6e4,1e3].map(u=>{const n=Math.floor(t/u);t%=u;return n});
-  ['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=v[i]);
-}
-tick();setInterval(tick,1000);
 
 // Falling rose petals
 function petal(){
